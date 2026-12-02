@@ -14,8 +14,6 @@ const firebaseConfig = {
 const db = getDatabase(initializeApp(firebaseConfig));
 // --------------------------------------------------
 
-const db = getDatabase(initializeApp(firebaseConfig));
-
 const AUTOS = { 3: 17, 14: 28, 33: 50, 45: 65, 62: 77, 72: 87 };
 const MONSTERS = { 96: 74, 92: 71, 83: 61, 64: 40, 55: 34, 31: 12 };
 const POTHOLES = [20, 26, 38, 53, 81];
