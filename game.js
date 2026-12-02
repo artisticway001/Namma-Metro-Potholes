@@ -1,7 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// ---- Paste your Firebase web app config here ----
+// ---- Firebase web app config ----
 const firebaseConfig = {
   apiKey: "AIzaSyArcE1VctBFbAyxzkXt-9-duDQ1z6otg8Y",
   authDomain: "metropotholes.firebaseapp.com",
@@ -9,16 +9,14 @@ const firebaseConfig = {
   projectId: "metropotholes",
   appId: "1:883106055767:web:0a0abd51742d44c80dc512",
 };
-// --------------------------------------------------
+// ----------------------------------
 
 const db = getDatabase(initializeApp(firebaseConfig));
-// --------------------------------------------------
 
 const AUTOS = { 3: 17, 14: 28, 33: 50, 45: 65, 62: 77, 72: 87 };
 const MONSTERS = { 96: 74, 92: 71, 83: 61, 64: 40, 55: 34, 31: 12 };
 const POTHOLES = [20, 26, 38, 53, 81];
 const COLORS = ["#d62828", "#1565c0", "#2e7d32", "#6a1b9a"];
-const ICON = { auto: "🛺", monster: "🐉", pothole: "🕳️", home: "🏠" };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -31,25 +29,11 @@ const show = (id) => ["landing", "lobby", "game", "win"].forEach((s) => ($(s).hi
 const err = (m) => ($("err").textContent = m);
 const newPlayer = (name, i) => ({ id: me, name, pos: 0, skip: false, color: COLORS[i] });
 
-// ---------- Board ----------
-function buildBoard() {
-  let h = "";
-  for (let r = 9; r >= 0; r--) {
-    for (let c = 0; c < 10; c++) {
-      const n = r * 10 + (r % 2 === 0 ? c + 1 : 10 - c);
-      const k = AUTOS[n] ? "auto" : MONSTERS[n] ? "monster" : POTHOLES.includes(n) ? "pothole" : n === 100 ? "home" : "";
-      const to = AUTOS[n] || MONSTERS[n];
-      h += `<div class="c ${k}"><b>${n}</b><i>${ICON[k] || ""}</i><small>${to ? "→" + to : ""}</small></div>`;
-    }
-  }
-  $("board").innerHTML = h;
-}
-
-// Position 0 = off-board START, drawn just below square 1. Tokens use a 2x2 offset by player index.
+// ---------- Board (the illustration is the background; tokens are drawn on top) ----------
+// Position 0 = START (square 1 area). Each player gets a fixed corner of the square so tokens never stack.
+const SLOTS = [[5.2, 0.3], [5.2, 5.1], [0.3, 5.1], [0.3, 0.3]];
 function xy(pos, i) {
-  const ox = (i % 2) * 4.8 + 0.2, oy = (i >> 1) * 4.8 + 0.2;
-  if (!pos) return [ox, 100 + oy];
-  const idx = pos - 1, r = (idx / 10) | 0, c = r % 2 ? 9 - (idx % 10) : idx % 10;
+  const [ox, oy] = SLOTS[i], idx = Math.max(pos, 1) - 1, r = (idx / 10) | 0, c = r % 2 ? 9 - (idx % 10) : idx % 10;
   return [c * 10 + ox, (9 - r) * 10 + oy];
 }
 
@@ -228,7 +212,6 @@ $("copy").onclick = async () => {
 };
 
 // ---------- Boot ----------
-buildBoard();
 const q = new URLSearchParams(location.search).get("room");
 if (q) $("code").value = q.toUpperCase().slice(0, 4);
 if (sessionStorage.nmpRoom) enter(sessionStorage.nmpRoom);
