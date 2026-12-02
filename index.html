@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Namma Metro &amp; Potholes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛺 Namma Metro &amp; Potholes</h1>
+    <p>Roll maadi · Auto hidi · Mane nadi!</p>
+  </header>
+
+  <main>
+    <section id="landing">
+      <input id="nick" maxlength="12" placeholder="Your nickname" autocomplete="off">
+      <button id="create">Create room</button>
+      <div class="or">or join a friend</div>
+      <input id="code" maxlength="4" placeholder="ROOM CODE" autocomplete="off" autocapitalize="characters">
+      <button id="join" class="alt">Join room</button>
+      <p id="err" class="err"></p>
+    </section>
+
+    <section id="lobby" hidden>
+      <h2>Room <span id="lobbyCode"></span></h2>
+      <button id="copy" class="alt">Copy room link</button>
+      <ul id="lobbyList"></ul>
+      <button id="start">Start game</button>
+      <p id="lobbyMsg"></p>
+    </section>
+
+    <section id="game" hidden>
+      <div id="turn"></div>
+      <div id="legend"></div>
+      <div class="wrap"><div id="board"></div><div id="tokens"></div></div>
+      <div class="controls">
+        <div id="dice">🎲</div>
+        <button id="roll">Roll dice</button>
+      </div>
+      <ol id="log"></ol>
+    </section>
+
+    <section id="win" hidden>
+      <h2 id="winText"></h2>
+      <button id="again">Play again</button>
+    </section>
+
+    <details id="rules">
+      <summary>How to play</summary>
+      <ul>
+        <li>Roll in turn. First to land exactly on 100 (HOME) wins.</li>
+        <li>🛺 Auto: ride up to the end square.</li>
+        <li>🐉 Metro monster: slide down to the end square.</li>
+        <li>🕳️ Pothole: skip your next turn.</li>
+        <li>Roll too high for 100? You stay put. No bonus turn on a 6.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
