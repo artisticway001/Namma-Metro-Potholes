@@ -3,12 +3,15 @@ import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.c
 
 // ---- Paste your Firebase web app config here ----
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyArcE1VctBFbAyxzkXt-9-duDQ1z6otg8Y",
+  authDomain: "metropotholes.firebaseapp.com",
+  databaseURL: "https://metropotholes-default-rtdb.firebaseio.com",
+  projectId: "metropotholes",
+  appId: "1:883106055767:web:0a0abd51742d44c80dc512",
 };
+// --------------------------------------------------
+
+const db = getDatabase(initializeApp(firebaseConfig));
 // --------------------------------------------------
 
 const db = getDatabase(initializeApp(firebaseConfig));
